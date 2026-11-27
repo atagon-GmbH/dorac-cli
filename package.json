@@ -1,0 +1,32 @@
+{
+  "name": "cli",
+  "version": "1.2.1653",
+  "type": "module",
+  "types": "./types/index.d.ts",
+  "scripts": {
+    "build:types": "tsc -p tsconfig.json",
+    "build": "node build.js",
+    "runLocal": "export BACKEND_URL=http://localhost:3003 && cloud",
+    "fixLineSep": "sed -i '' $'s/\\r$//' cli.js"
+  },
+  "dependencies": {
+    "atagon-cloud-sdk": "file:../sdk",
+    "axios": "1.20.0",
+    "axios-retry": "^4.5.0",
+    "boxen": "^8.0.1",
+    "chalk": "^5.3.0",
+    "chokidar": "^3.5.3",
+    "commander": "^11.0.0",
+    "inquirer": "^9.2.11",
+    "js-yaml": "^5.4.0",
+    "nanoid": "5.0.9",
+    "ora": "^8.0.1",
+    "tar": "^7.5.21"
+  },
+  "bin": {
+    "cloud": "./cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.3.0"
+  }
+}
