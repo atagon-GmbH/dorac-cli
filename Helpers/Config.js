@@ -9,7 +9,7 @@
 import fs from "fs";
 import envPaths from "./getPaths.js";
 
-const paths = envPaths('atagon-cloud-cli');
+const paths = envPaths('dorca-cloud-cli');
 
 let configPath = paths.config + "/config.json"
 

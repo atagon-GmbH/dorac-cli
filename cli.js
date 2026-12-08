@@ -17,6 +17,7 @@ import {initCommand} from "./Commands/initCommand.js";
 import {listCommand} from "./Commands/listCommand.js";
 import {logsCommand} from "./Commands/logsCommand.js";
 import {infoCommand} from "./Commands/infoCommand.js";
+import {profileCommand} from "./Commands/profileCommand.js";
 import {sshCommand} from "./Commands/sshCommand.js";
 import {
     domainAddCommand,
@@ -31,6 +32,7 @@ import {
     secretsRemoveCommand
 } from "./Commands/secretsCommand.js";
 import pkg from "./package.json" with {type: "json"};
+
 const cliVersion = pkg.version;
 
 
@@ -116,6 +118,16 @@ program.command('info')
     .argument('<elementId>', 'indexKey of the element to get info from. Example: container-html-test-qja1m4yq6')
     .action(async (elementId, options) => {
         await infoCommand(undefined, elementId)
+    });
+
+program.command('profile')
+    .alias('identityInfo')
+    .alias('identity')
+    .alias('whoami')
+    .alias('me')
+    .description('Show the current logged in user and tenant')
+    .action(async () => {
+        await profileCommand(undefined)
     });
 
 program.command('ssh')
