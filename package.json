@@ -1,12 +1,13 @@
 {
   "name": "dorca-cli",
-  "version": "1.2.1838",
+  "version": "1.2.1845",
   "type": "module",
   "types": "./types/index.d.ts",
   "scripts": {
     "build:types": "tsc -p tsconfig.json",
     "build": "node build.js",
     "runLocal": "export BACKEND_URL=http://localhost:3003 && cloud",
+    "runStaging": "export BACKEND_URL=https://api.cloud.atagon.com && export FRONTEND_URL=https://cloud.atagon.com && cloud",
     "fixLineSep": "sed -i '' $'s/\\r$//' cli.js"
   },
   "dependencies": {
