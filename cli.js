@@ -39,8 +39,8 @@ const cliVersion = pkg.version;
 const program = new Command();
 
 program
-    .name('atagon-cli')
-    .description('CLI to the atagon cloud')
+    .name('dorca-cli')
+    .description('CLI to the dorca cloud (https://dorca.dev)')
     .version(cliVersion);
 
 program.command('login')

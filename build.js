@@ -9,8 +9,8 @@
  */
 
 import {exec, spawnSync} from "node:child_process";
-import {chmodSync, existsSync, mkdirSync, readdirSync, rmSync} from "node:fs";
-import {basename, dirname, join} from "node:path";
+import {chmodSync, cpSync, existsSync, mkdirSync, readdirSync, realpathSync, rmSync} from "node:fs";
+import {basename, dirname, join, sep} from "node:path";
 import {fileURLToPath} from "node:url";
 import {promisify} from "node:util";
 
@@ -50,6 +50,20 @@ const targets = [
 ];
 
 const selected = targets
+
+const sdkInstalled = join(root, "node_modules/atagon-cloud-sdk");
+if (existsSync(sdkInstalled)) {
+    const sdkSource = realpathSync(join(root, "../sdk"));
+    const sdkTarget = realpathSync(sdkInstalled);
+    if (sdkSource !== sdkTarget) {
+        console.log(`==> Syncing SDK ${sdkSource} -> ${sdkTarget}`);
+        rmSync(sdkTarget, {recursive: true, force: true});
+        cpSync(sdkSource, sdkTarget, {
+            recursive: true,
+            filter: (p) => !p.includes(`${sep}node_modules`) && !p.includes(`${sep}.git`),
+        });
+    }
+}
 
 mkdirSync(outDir, {recursive: true});
 for (const {outfile} of selected) {
